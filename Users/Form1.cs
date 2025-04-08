@@ -7,6 +7,7 @@ using System.Drawing;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -18,6 +19,8 @@ namespace Day02
         public Form1()
         {
             InitializeComponent();
+            toolTip1.SetToolTip(txt_Username, "Enter your username (letters and numbers only)");
+            toolTip1.SetToolTip(txt_Password, "Enter your password");
         }
 
         private void btn_Cancel_Click(object sender, EventArgs e)
@@ -27,7 +30,7 @@ namespace Day02
             Application.Exit();
         }
 
-        private void btn_Login_Click(object sender, EventArgs e)
+        private async void btn_Login_Click(object sender, EventArgs e)
         {
             string username = txt_Username.Text.Trim();
             string password = txt_Password.Text;
@@ -52,6 +55,32 @@ namespace Day02
                 return;
             }
 
+            // Hiển thị ProgressBar và vô hiệu hóa nút Login
+
+            btn_Login.Enabled = false;
+
+            using (var progressForm = new ProgressForm())
+            {
+                progressForm.Show();
+                progressForm.Refresh(); // Ensure the form is fully displayed
+
+                // Simulate the login process and update the progress bar
+                await Task.Run(() =>
+                {
+                    for (int i = 0; i <= 100; i += 10)
+                    {
+                        progressForm.Invoke((MethodInvoker)delegate
+                        {
+                            progressForm.ProgressBar.Value = i;
+                        });
+                        Thread.Sleep(100); // Simulate processing time (100ms per step)
+                    }
+                });
+
+                // Close the progress form after the progress is complete
+                progressForm.Close();
+            }
+
             string hashedPassword = HashPassword(password);
             if (ValidateLogin(username, hashedPassword, role))
             {
@@ -65,6 +94,9 @@ namespace Day02
             {
                 MessageBox.Show("Username, password, or role is incorrect!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+
+            // Ẩn ProgressBar và kích hoạt lại nút Login
+            btn_Login.Enabled = true;
 
         }
         private bool IsValidUsername(string username)
@@ -81,7 +113,7 @@ namespace Day02
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
                     connection.Open();
-                    string query = "SELECT COUNT(*) FROM TableUsers WHERE Username = @Username AND Password = @Password AND Role = @Role";
+                    string query = "SELECT Status FROM TableUsers WHERE Username = @Username AND Password = @Password AND Role = @Role";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
@@ -89,8 +121,27 @@ namespace Day02
                         command.Parameters.AddWithValue("@Password", hashedPassword);
                         command.Parameters.AddWithValue("@Role", role);
 
-                        int count = (int)command.ExecuteScalar();
-                        isValid = (count > 0);
+                        object result = command.ExecuteScalar();
+                        if (result != null && result != DBNull.Value)
+                        {
+                            string status = result.ToString();
+                            if (status == "Approved")
+                            {
+                                isValid = true;
+                            }
+                            else if (status == "Pending")
+                            {
+                                MessageBox.Show("Your account is pending admin approval.", "Pending", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            }
+                            else if (status == "Rejected")
+                            {
+                                MessageBox.Show("Your account has been rejected by admin.", "Rejected", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            }
+                        }
+                        else
+                        {
+                            MessageBox.Show("Username, password, or role is incorrect!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        }
                     }
                 }
             }
@@ -129,9 +180,11 @@ namespace Day02
 
         private void linkLabel_forgetPassword_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            FormSignUp signUpForm = new FormSignUp();
             this.Hide();
-            signUpForm.ShowDialog();
+            using (FormForgetPassword forgetPassForm = new FormForgetPassword())
+            {
+                forgetPassForm.ShowDialog();
+            }
             this.Show();
         }
     }

@@ -10,11 +10,16 @@ using System.Windows.Forms;
 
 namespace Day02
 {
-    public partial class FormForgetPassword: Form
+    public partial class CourseStudentListForm: Form
     {
-        public FormForgetPassword()
+        public CourseStudentListForm()
         {
             InitializeComponent();
+        }
+
+        private void btnPrint_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

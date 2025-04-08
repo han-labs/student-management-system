@@ -95,9 +95,10 @@ namespace Day02
             }
 
             string hashedPassword = HashPassword(password);
+
             if (RegisterUser(username, hashedPassword, role, email))
             {
-                MessageBox.Show("Registration successful!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Registration successful! Your account is pending admin approval.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 this.Close();
             }
             else
@@ -149,7 +150,7 @@ namespace Day02
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
                     connection.Open();
-                    string query = "INSERT INTO TableUsers (Username, Password, Role, Email) VALUES (@Username, @Password, @Role, @Email)";
+                    string query = "INSERT INTO TableUsers (Username, Password, Role, Email, Status) VALUES (@Username, @Password, @Role, @Email, 'Pending')"; // Thêm 'Pending' vào đây
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
                         command.Parameters.AddWithValue("@Username", username);

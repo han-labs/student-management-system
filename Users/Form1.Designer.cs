@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
@@ -41,6 +42,7 @@
             this.linkLabel_newUser = new System.Windows.Forms.LinkLabel();
             this.pictureBox_Logo = new System.Windows.Forms.PictureBox();
             this.linkLabel_forgetPassword = new System.Windows.Forms.LinkLabel();
+            this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox_Logo)).BeginInit();
             this.SuspendLayout();
             // 
@@ -49,7 +51,7 @@
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Berlin Sans FB Demi", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.ForeColor = System.Drawing.Color.White;
-            this.label1.Location = new System.Drawing.Point(365, 79);
+            this.label1.Location = new System.Drawing.Point(362, 103);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(327, 55);
             this.label1.TabIndex = 0;
@@ -181,6 +183,10 @@
             this.linkLabel_forgetPassword.Text = "Forget Password?";
             this.linkLabel_forgetPassword.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkLabel_forgetPassword_LinkClicked);
             // 
+            // toolTip1
+            // 
+            this.toolTip1.ToolTipTitle = "Nhập ký tự";
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
@@ -221,6 +227,7 @@
         private System.Windows.Forms.LinkLabel linkLabel_newUser;
         private System.Windows.Forms.PictureBox pictureBox_Logo;
         private System.Windows.Forms.LinkLabel linkLabel_forgetPassword;
+        private System.Windows.Forms.ToolTip toolTip1;
     }
 }
 

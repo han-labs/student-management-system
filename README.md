@@ -24,18 +24,45 @@ A desktop application for managing student academic data with role-based access 
 
 ## Screenshots (quick view)
 
-| Login & Sign-up | Manage Students | Statistics |
-|---|---|---|
-| ![Login](docs/images/login.png) ![Sign up](docs/images/signup.png) | ![Manage student](docs/images/manage-student.png) | ![Student stats](docs/images/result-stats.png) |
+## Screenshots (quick view)
 
-| Manage Courses | Transcript |
-|---|---|
-| ![Courses](docs/images/mange-course.png) | ![Transcript](docs/images/transcript.png) |
+<table>
+  <tr>
+    <td align="center"><strong>Login</strong><br/>
+      <img src="docs/images/login.png" alt="Login" width="420"/>
+    </td>
+    <td align="center"><strong>Sign-up</strong><br/>
+      <img src="docs/images/signup.png" alt="Sign-up" width="420"/>
+    </td>
+  </tr>
+  <tr>
+    <td align="center"><strong>Manage Students</strong><br/>
+      <img src="docs/images/manage-student.png" alt="Manage Students" width="420"/>
+    </td>
+    <td align="center"><strong>Student Statistics</strong><br/>
+      <img src="docs/images/student-stats.png" alt="Student Statistics" width="420"/>
+    </td>
+  </tr>
+  <tr>
+    <td align="center"><strong>Manage Courses</strong><br/>
+      <img src="docs/images/mange-course.png" alt="Manage Courses" width="420"/>
+    </td>
+    <td align="center"><strong>Result Statistics</strong><br/>
+      <img src="docs/images/result-stats.png" alt="Result Statistics" width="420"/>
+    </td>
+  </tr>
+</table>
+
+
 
 ---
 
 ## Documentation
-**Full Report (PDF):** [docs/report-student-mangament-system.pdf](report-student-mangament-system.pdf)
+
+> 📄 **Full Report (PDF)**  
+> For a complete walkthrough (use cases, UI flows, and detailed screenshots),
+> open the project report here:  
+> **[docs/report-student-mangament-system.pdf](report-student-mangament-system.pdf)**
 
 ---
 
@@ -45,9 +72,13 @@ Database setup scripts are **currently unavailable** (machine change). Running t
 
 ## Author
 **Huỳnh Gia Hân** 
+
 **Email:** huynhgiahan680@gmail.com
+
 **Phone/Zalo:** 0376103680
+
 **GitHub:** [@han-labs](https://github.com/han-labs)
+
 **Linked:** www.linkedin.com/in/huynh-gia-han
 
 

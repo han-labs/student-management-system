@@ -22,64 +22,34 @@ A desktop application for managing student academic data with role-based access 
 
 ---
 
-## Getting Started
-
-### Prerequisites
-- Visual Studio 2022
-- .NET Framework (project target)
-- SQL Server (Express or LocalDB) on Windows
-
-### 1) Clone
-```bash
-git clone https://github.com/han-labs/student-management-system.git
-```
-
-### 2) Database
-Choose one:
-
-- **Script (recommended):** run `db/db_setup.sql` to create schema & seed data, then update the connection string.
-- **Your own DB:** point the connection string to an existing SQL Server database.
-
-### 3) Configuration
-`App.config` contains the connection string, e.g.:
-```xml
-<connectionStrings>
-  <add name="DefaultConnection"
-       connectionString="Data Source=.\SQLEXPRESS;Initial Catalog=StudentDB;Integrated Security=True"
-       providerName="System.Data.SqlClient" />
-</connectionStrings>
-```
-> For public repos, commit `App.config.example` (no secrets) and keep the real `App.config` untracked.
-
-### 4) Run
-Open `Day02.sln` in Visual Studio → **F5** (Start Debugging).
-
----
-
 ## Screenshots (quick view)
-> Keep the README concise: include only 3–5 representative images. Put the rest in the `docs/` folder.
 
-| Login & Verification | Student List | Statistics |
+| Login & Sign-up | Manage Students | Statistics |
 |---|---|---|
-| ![Login](docs/images/login.png) | ![Students](docs/images/student-list.png) | ![Stats](docs/images/stats-gender.png) |
+| ![Login](docs/images/login.png) ![Sign up](docs/images/signup.png) | ![Manage student](docs/images/manage-student.png) | ![Student stats](docs/images/result-stats.png) |
 
 | Manage Courses | Transcript |
 |---|---|
-| ![Courses](docs/images/manage-courses.png) | ![Transcript](docs/images/transcript.png) |
-
-> Add images to `docs/images/` and reference them as shown above.
+| ![Courses](docs/images/mange-course.png) | ![Transcript](docs/images/transcript.png) |
 
 ---
 
-## Notes
-- Database files `*.mdf / *.ldf / *.bak` are **not** included to keep the repository small. Use scripts or your own DB.
-- If you need to print/export, sample templates are included in the project forms.
+## Documentation
+**Full Report (PDF):** [docs/report-student-mangament-system.pdf](report-student-mangament-system.pdf)
+
+---
+
+## Repository Status
+This repository focuses on **source code and documentation**.  
+Database setup scripts are **currently unavailable** (machine change). Running the app requires a SQL Server database with compatible schema. If needed, please contact the author.
+
+## Author
+**Huỳnh Gia Hân** 
+**Email:** huynhgiahan680@gmail.com
+**Phone/Zalo:** 0376103680
+**GitHub:** [@han-labs](https://github.com/han-labs)
+**Linked:** www.linkedin.com/in/huynh-gia-han
+
 
 ## License
 MIT — see `LICENSE`.
-
-## Author
-**Huỳnh Gia Hân**  
-GitHub: [@han-labs](https://github.com/han-labs)
-
-**Full Report (PDF):** If you have a PDF report, place it at `docs/Student-Management-Report.pdf`. Then readers can open it directly via: `docs/Student-Management-Report.pdf`.

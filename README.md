@@ -24,8 +24,6 @@ A desktop application for managing student academic data with role-based access 
 
 ## Screenshots (quick view)
 
-## Screenshots (quick view)
-
 <table>
   <tr>
     <td align="center"><strong>Login</strong><br/>
@@ -60,9 +58,8 @@ A desktop application for managing student academic data with role-based access 
 ## Documentation
 
 > 📄 **Full Report (PDF)**  
-> For a complete walkthrough (use cases, UI flows, and detailed screenshots),
-> open the project report here:  
-> **[docs/report-student-mangament-system.pdf](report-student-mangament-system.pdf)**
+> For a complete walkthrough (use cases, UI flows, and detailed screenshots), open the project report here:  
+> **[docs/report-student-mangament-system.pdf]([report-student-mangament-system.pdf](https://github.com/han-labs/student-management-system/blob/main/docs/report-student-mangament-system.pdf])**
 
 ---
 

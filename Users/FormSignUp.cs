@@ -9,7 +9,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Text.RegularExpressions;
+
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.ListView;
 using System.Net.Mail;
 using System.Net;

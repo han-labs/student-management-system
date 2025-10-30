@@ -46,7 +46,6 @@
             this.label7 = new System.Windows.Forms.Label();
             this.txt_Period = new System.Windows.Forms.TextBox();
             this.label3 = new System.Windows.Forms.Label();
-            this.txt_Label = new System.Windows.Forms.TextBox();
             this.txt_CourseID = new System.Windows.Forms.TextBox();
             this.label4 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
@@ -56,6 +55,7 @@
             this.btnLast = new System.Windows.Forms.Button();
             this.comboBox_Semester = new System.Windows.Forms.ComboBox();
             this.label2 = new System.Windows.Forms.Label();
+            this.txtSelectCourse = new System.Windows.Forms.TextBox();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView_Courses)).BeginInit();
             this.SuspendLayout();
             // 
@@ -233,13 +233,6 @@
             this.label3.TabIndex = 134;
             this.label3.Text = "Period:";
             // 
-            // txt_Label
-            // 
-            this.txt_Label.Location = new System.Drawing.Point(240, 301);
-            this.txt_Label.Name = "txt_Label";
-            this.txt_Label.Size = new System.Drawing.Size(386, 31);
-            this.txt_Label.TabIndex = 133;
-            // 
             // txt_CourseID
             // 
             this.txt_CourseID.Location = new System.Drawing.Point(239, 154);
@@ -340,12 +333,20 @@
             this.label2.TabIndex = 168;
             this.label2.Text = "Semester:";
             // 
+            // txtSelectCourse
+            // 
+            this.txtSelectCourse.Location = new System.Drawing.Point(240, 301);
+            this.txtSelectCourse.Name = "txtSelectCourse";
+            this.txtSelectCourse.Size = new System.Drawing.Size(386, 31);
+            this.txtSelectCourse.TabIndex = 169;
+            // 
             // FormManageCourse
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.SteelBlue;
             this.ClientSize = new System.Drawing.Size(2021, 992);
+            this.Controls.Add(this.txtSelectCourse);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.comboBox_Semester);
             this.Controls.Add(this.btnLast);
@@ -368,7 +369,6 @@
             this.Controls.Add(this.label7);
             this.Controls.Add(this.txt_Period);
             this.Controls.Add(this.label3);
-            this.Controls.Add(this.txt_Label);
             this.Controls.Add(this.txt_CourseID);
             this.Controls.Add(this.label4);
             this.Controls.Add(this.label1);
@@ -400,7 +400,6 @@
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.TextBox txt_Period;
         private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.TextBox txt_Label;
         private System.Windows.Forms.TextBox txt_CourseID;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label1;
@@ -410,5 +409,6 @@
         private System.Windows.Forms.Button btnLast;
         private System.Windows.Forms.ComboBox comboBox_Semester;
         private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.TextBox txtSelectCourse;
     }
 }

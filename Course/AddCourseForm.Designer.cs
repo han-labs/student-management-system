@@ -30,9 +30,9 @@
         {
             this.txt_studentID = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
-            this.comboBox1 = new System.Windows.Forms.ComboBox();
-            this.listBox_AvailableCourse = new System.Windows.Forms.ListBox();
-            this.listBox_SelectedCourse = new System.Windows.Forms.ListBox();
+            this.comboBox_Semester = new System.Windows.Forms.ComboBox();
+            this.listBox_AvailableCourses = new System.Windows.Forms.ListBox();
+            this.listBox_SelectedCourses = new System.Windows.Forms.ListBox();
             this.btnAdd = new System.Windows.Forms.Button();
             this.btnSave = new System.Windows.Forms.Button();
             this.label2 = new System.Windows.Forms.Label();
@@ -59,31 +59,31 @@
             this.label1.TabIndex = 48;
             this.label1.Text = "Student ID:";
             // 
-            // comboBox1
+            // comboBox_Semester
             // 
-            this.comboBox1.FormattingEnabled = true;
-            this.comboBox1.Location = new System.Drawing.Point(873, 76);
-            this.comboBox1.Name = "comboBox1";
-            this.comboBox1.Size = new System.Drawing.Size(121, 33);
-            this.comboBox1.TabIndex = 50;
+            this.comboBox_Semester.FormattingEnabled = true;
+            this.comboBox_Semester.Location = new System.Drawing.Point(873, 76);
+            this.comboBox_Semester.Name = "comboBox_Semester";
+            this.comboBox_Semester.Size = new System.Drawing.Size(121, 33);
+            this.comboBox_Semester.TabIndex = 50;
             // 
-            // listBox_AvailableCourse
+            // listBox_AvailableCourses
             // 
-            this.listBox_AvailableCourse.FormattingEnabled = true;
-            this.listBox_AvailableCourse.ItemHeight = 25;
-            this.listBox_AvailableCourse.Location = new System.Drawing.Point(70, 299);
-            this.listBox_AvailableCourse.Name = "listBox_AvailableCourse";
-            this.listBox_AvailableCourse.Size = new System.Drawing.Size(307, 229);
-            this.listBox_AvailableCourse.TabIndex = 51;
+            this.listBox_AvailableCourses.FormattingEnabled = true;
+            this.listBox_AvailableCourses.ItemHeight = 25;
+            this.listBox_AvailableCourses.Location = new System.Drawing.Point(70, 299);
+            this.listBox_AvailableCourses.Name = "listBox_AvailableCourses";
+            this.listBox_AvailableCourses.Size = new System.Drawing.Size(307, 229);
+            this.listBox_AvailableCourses.TabIndex = 51;
             // 
-            // listBox_SelectedCourse
+            // listBox_SelectedCourses
             // 
-            this.listBox_SelectedCourse.FormattingEnabled = true;
-            this.listBox_SelectedCourse.ItemHeight = 25;
-            this.listBox_SelectedCourse.Location = new System.Drawing.Point(687, 299);
-            this.listBox_SelectedCourse.Name = "listBox_SelectedCourse";
-            this.listBox_SelectedCourse.Size = new System.Drawing.Size(307, 229);
-            this.listBox_SelectedCourse.TabIndex = 52;
+            this.listBox_SelectedCourses.FormattingEnabled = true;
+            this.listBox_SelectedCourses.ItemHeight = 25;
+            this.listBox_SelectedCourses.Location = new System.Drawing.Point(687, 299);
+            this.listBox_SelectedCourses.Name = "listBox_SelectedCourses";
+            this.listBox_SelectedCourses.Size = new System.Drawing.Size(307, 229);
+            this.listBox_SelectedCourses.TabIndex = 52;
             // 
             // btnAdd
             // 
@@ -149,15 +149,15 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.SteelBlue;
-            this.ClientSize = new System.Drawing.Size(1085, 599);
+            this.ClientSize = new System.Drawing.Size(1097, 626);
             this.Controls.Add(this.label4);
             this.Controls.Add(this.label3);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.btnSave);
             this.Controls.Add(this.btnAdd);
-            this.Controls.Add(this.listBox_SelectedCourse);
-            this.Controls.Add(this.listBox_AvailableCourse);
-            this.Controls.Add(this.comboBox1);
+            this.Controls.Add(this.listBox_SelectedCourses);
+            this.Controls.Add(this.listBox_AvailableCourses);
+            this.Controls.Add(this.comboBox_Semester);
             this.Controls.Add(this.txt_studentID);
             this.Controls.Add(this.label1);
             this.ForeColor = System.Drawing.Color.White;
@@ -172,9 +172,9 @@
 
         private System.Windows.Forms.TextBox txt_studentID;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.ComboBox comboBox1;
-        private System.Windows.Forms.ListBox listBox_AvailableCourse;
-        private System.Windows.Forms.ListBox listBox_SelectedCourse;
+        private System.Windows.Forms.ComboBox comboBox_Semester;
+        private System.Windows.Forms.ListBox listBox_AvailableCourses;
+        private System.Windows.Forms.ListBox listBox_SelectedCourses;
         private System.Windows.Forms.Button btnAdd;
         private System.Windows.Forms.Button btnSave;
         private System.Windows.Forms.Label label2;

@@ -55,7 +55,6 @@
             this.listBoxStudentMatches = new System.Windows.Forms.ListBox();
             this.btnHelpStudentID = new System.Windows.Forms.Button();
             this.btn_Add = new System.Windows.Forms.Button();
-            this.progressBarLoading = new System.Windows.Forms.ProgressBar();
             this.dataGridView_Students = new System.Windows.Forms.DataGridView();
             this.label9 = new System.Windows.Forms.Label();
             this.txt_Search = new System.Windows.Forms.TextBox();
@@ -63,6 +62,7 @@
             this.lblTotalStudents = new System.Windows.Forms.Label();
             this.btn_Refresh = new System.Windows.Forms.Button();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
+            this.progressBarLoading = new System.Windows.Forms.ProgressBar();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox_StudentImage)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView_Students)).BeginInit();
             this.SuspendLayout();
@@ -344,15 +344,6 @@
             this.btn_Add.UseVisualStyleBackColor = false;
             this.btn_Add.Click += new System.EventHandler(this.btn_Add_Click);
             // 
-            // progressBarLoading
-            // 
-            this.progressBarLoading.BackColor = System.Drawing.Color.White;
-            this.progressBarLoading.ForeColor = System.Drawing.Color.LightGreen;
-            this.progressBarLoading.Location = new System.Drawing.Point(1298, 488);
-            this.progressBarLoading.Name = "progressBarLoading";
-            this.progressBarLoading.Size = new System.Drawing.Size(302, 40);
-            this.progressBarLoading.TabIndex = 126;
-            // 
             // dataGridView_Students
             // 
             this.dataGridView_Students.BackgroundColor = System.Drawing.Color.White;
@@ -421,6 +412,15 @@
             this.btn_Refresh.Text = "Refresh";
             this.btn_Refresh.UseVisualStyleBackColor = false;
             this.btn_Refresh.Click += new System.EventHandler(this.btn_Refresh_Click);
+            // 
+            // progressBarLoading
+            // 
+            this.progressBarLoading.BackColor = System.Drawing.Color.White;
+            this.progressBarLoading.ForeColor = System.Drawing.Color.LightGreen;
+            this.progressBarLoading.Location = new System.Drawing.Point(1298, 488);
+            this.progressBarLoading.Name = "progressBarLoading";
+            this.progressBarLoading.Size = new System.Drawing.Size(302, 40);
+            this.progressBarLoading.TabIndex = 126;
             // 
             // ManageStudentsForm
             // 
@@ -498,7 +498,6 @@
         private System.Windows.Forms.ListBox listBoxStudentMatches;
         private System.Windows.Forms.Button btnHelpStudentID;
         private System.Windows.Forms.Button btn_Add;
-        private System.Windows.Forms.ProgressBar progressBarLoading;
         private System.Windows.Forms.DataGridView dataGridView_Students;
         private System.Windows.Forms.Label label9;
         private System.Windows.Forms.TextBox txt_Search;
@@ -506,5 +505,6 @@
         private System.Windows.Forms.Label lblTotalStudents;
         private System.Windows.Forms.Button btn_Refresh;
         private System.Windows.Forms.ToolTip toolTip1;
+        private System.Windows.Forms.ProgressBar progressBarLoading;
     }
 }

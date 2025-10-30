@@ -297,15 +297,22 @@ namespace Day02
             radioBtn_Female.Checked = false;
             radioBtn_Other.Checked = false;
             pictureBox_uploadImage.Image = null;
-            originalImageData = null; // Reset dữ liệu ảnh gốc
-            isImageChanged = false; // Reset trạng thái ảnh
+            originalImageData = null; 
+            isImageChanged = false; 
             btn_Edit.Enabled = false;
             btn_Remove.Enabled = false;
         }
 
         private void btnAddCourse_Click(object sender, EventArgs e)
         {
-            AddCourseForm addCourseForm = new AddCourseForm();
+            string studentId = txt_studentID.Text.Trim();
+            if (string.IsNullOrEmpty(studentId))
+            {
+                MessageBox.Show("Please enter a Student ID first!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            AddCourseForm addCourseForm = new AddCourseForm(studentId);
             addCourseForm.ShowDialog();
         }
     }

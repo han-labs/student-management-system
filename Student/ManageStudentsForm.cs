@@ -20,6 +20,7 @@ namespace Day02
         private DataTable studentDataTable;
         private byte[] currentImageData; 
         private bool isImageChanged = false;
+        private DataGridViewLinkColumn courseLinkColumn;
         public ManageStudentsForm()
         {
             InitializeComponent();
@@ -92,9 +93,19 @@ namespace Day02
                 ImageLayout = DataGridViewImageCellLayout.Stretch,
                 Width = 100
             });
+            courseLinkColumn = new DataGridViewLinkColumn
+            {
+                HeaderText = "Selected Courses",
+                Text = "Detail",
+                UseColumnTextForLinkValue = true,
+                Width = 100,
+                Name = "SelectedCourses"
+            };
+            dataGridView_Students.Columns.Add(courseLinkColumn);
         }
 
-        private async void LoadStudentData(string searchQuery = "")
+
+        private void LoadStudentData(string searchQuery = "")
         {
             try
             {
@@ -118,7 +129,7 @@ namespace Day02
                     adapter.Fill(studentDataTable);
 
                     dataGridView_Students.DataSource = studentDataTable;
-                    UpdateTotalStudents(); // Cập nhật tổng số sinh viên
+                    UpdateTotalStudents();
                 }
             }
             catch (Exception ex)
@@ -127,6 +138,26 @@ namespace Day02
             }
         }
 
+        private string GetCourseName(string courseId)
+        {
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(connectionString))
+                {
+                    string query = "SELECT label FROM TableCourses WHERE Id = @CourseId";
+                    SqlCommand cmd = new SqlCommand(query, conn);
+                    cmd.Parameters.AddWithValue("@CourseId", courseId);
+
+                    conn.Open();
+                    object result = cmd.ExecuteScalar();
+                    return result?.ToString() ?? "Unknown Course";
+                }
+            }
+            catch (Exception)
+            {
+                return "Unknown Course";
+            }
+        }
         private void UpdateTotalStudents()
         {
             int rowCount = dataGridView_Students.Rows.Count;
@@ -160,7 +191,7 @@ namespace Day02
                     if (matchCount > 0)
                     {
                         listBoxStudentMatches.Visible = true;
-                        btn_Add.Enabled = false; // Vô hiệu hóa nút Add nếu có trùng
+                        btn_Add.Enabled = false;
                     }
                     else
                     {
@@ -809,22 +840,21 @@ namespace Day02
             if (dataGridView_Students.SelectedRows.Count == 0) return;
 
             DataGridViewRow selectedRow = dataGridView_Students.SelectedRows[0];
-            if (selectedRow.IsNewRow) return; // Bỏ qua hàng trống
+            if (selectedRow.IsNewRow) return;
 
             try
             {
-                // Tham chiếu cột theo chỉ số thay vì tên cột
-                txt_StudentID.Text = selectedRow.Cells[0].Value?.ToString() ?? ""; // studentId
-                txt_FirstName.Text = selectedRow.Cells[1].Value?.ToString() ?? ""; // firstName
-                txt_LastName.Text = selectedRow.Cells[2].Value?.ToString() ?? ""; // lastName
+                txt_StudentID.Text = selectedRow.Cells[0].Value?.ToString() ?? "";
+                txt_FirstName.Text = selectedRow.Cells[1].Value?.ToString() ?? "";
+                txt_LastName.Text = selectedRow.Cells[2].Value?.ToString() ?? "";
                 dateTimePicker_BirthDate.Value = selectedRow.Cells[3].Value != null
-                    ? Convert.ToDateTime(selectedRow.Cells[3].Value) // birthDate
+                    ? Convert.ToDateTime(selectedRow.Cells[3].Value)
                     : DateTime.Today;
-                SetGender(selectedRow.Cells[4].Value?.ToString() ?? ""); // gender
-                txt_Phone.Text = selectedRow.Cells[5].Value?.ToString() ?? ""; // phone
-                richTextBox_Address.Text = selectedRow.Cells[6].Value?.ToString() ?? ""; // address
+                SetGender(selectedRow.Cells[4].Value?.ToString() ?? "");
+                txt_Phone.Text = selectedRow.Cells[5].Value?.ToString() ?? "";
+                richTextBox_Address.Text = selectedRow.Cells[6].Value?.ToString() ?? "";
 
-                if (selectedRow.Cells[7].Value != null && selectedRow.Cells[7].Value != DBNull.Value) // studentPicture
+                if (selectedRow.Cells[7].Value != null && selectedRow.Cells[7].Value != DBNull.Value)
                 {
                     currentImageData = (byte[])selectedRow.Cells[7].Value;
                     using (MemoryStream ms = new MemoryStream(currentImageData))
@@ -852,6 +882,15 @@ namespace Day02
         private void dataGridView_Students_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
 
+            if (e.RowIndex >= 0 && e.ColumnIndex == courseLinkColumn.Index) // Sử dụng courseLinkColumn.Index
+            {
+                string studentId = dataGridView_Students.Rows[e.RowIndex].Cells[0].Value?.ToString();
+                if (!string.IsNullOrEmpty(studentId))
+                {
+                    DetailSelectedCourse detailForm = new DetailSelectedCourse(studentId);
+                    detailForm.ShowDialog();
+                }
+            }
         }
 
         private void btnHelpStudentID_Click(object sender, EventArgs e)

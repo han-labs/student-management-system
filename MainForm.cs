@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Day02.Course;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -17,6 +18,7 @@ namespace Day02
             InitializeComponent();
         }
 
+        //STUDENT
         private void addNewStudeToolStripMenuItem_Click(object sender, EventArgs e)
         {
             FormAddStudent formAddStudent = new FormAddStudent();
@@ -64,17 +66,65 @@ namespace Day02
             ManageStudentsForm.ShowDialog();
         }
 
-        private void aDMINToolStripMenuItem_Click(object sender, EventArgs e)
+        //ADMIN
+        private void approveDeleteRegisterRequestToolStripMenuItem_Click(object sender, EventArgs e)
         {
             Form FormAdmin = new FormAdmin();
             FormAdmin.ShowDialog();
         }
 
+        private void updateContactToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        //COURSE
         private void manageCourseToolStripMenuItem_Click(object sender, EventArgs e)
         {
             Form FormManageCourse = new FormManageCourse();
             FormManageCourse.ShowDialog();
 
         }
+        private void printToolStripMenuItem1_Click(object sender, EventArgs e)
+        {
+            PrintCourseForm printCourseForm = new PrintCourseForm();
+            printCourseForm.ShowDialog();
+        }
+
+
+
+        //SCORE
+        private void manageScoreToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Form ManageScoreForm = new ManageScoreForm();
+            ManageScoreForm.ShowDialog();
+        }
+
+        private void aVGScoreByCourseToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Form AVGScoreByCourse = new AVGScoreByCourse();
+            AVGScoreByCourse.ShowDialog();
+        }
+
+        private void printToolStripMenuItem2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+
+        //RESULT
+        private void aVGResultByScoreToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            AVGResultByScore formAVGResultByScore = new AVGResultByScore();
+            formAVGResultByScore.ShowDialog();
+        }
+
+        private void statisticResultToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            StatisticResultForm statisticResultForm = new StatisticResultForm();
+            statisticResultForm.ShowDialog();
+        }
+
+
     }
 }

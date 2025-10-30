@@ -45,6 +45,7 @@
             this.btnPrint.TabIndex = 80;
             this.btnPrint.Text = "Print";
             this.btnPrint.UseVisualStyleBackColor = false;
+            this.btnPrint.Click += new System.EventHandler(this.btnPrint_Click);
             // 
             // btnSaveToFile
             // 
@@ -56,6 +57,7 @@
             this.btnSaveToFile.TabIndex = 79;
             this.btnSaveToFile.Text = "Save To File\r\n";
             this.btnSaveToFile.UseVisualStyleBackColor = false;
+            this.btnSaveToFile.Click += new System.EventHandler(this.btnSaveToFile_Click);
             // 
             // btnBack
             // 
@@ -67,6 +69,7 @@
             this.btnBack.TabIndex = 78;
             this.btnBack.Text = "Back";
             this.btnBack.UseVisualStyleBackColor = false;
+            this.btnBack.Click += new System.EventHandler(this.btnBack_Click);
             // 
             // dgvPrintCourse
             // 

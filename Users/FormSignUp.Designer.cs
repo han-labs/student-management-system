@@ -238,7 +238,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.LightSkyBlue;
-            this.ClientSize = new System.Drawing.Size(1012, 976);
+            this.ClientSize = new System.Drawing.Size(1037, 976);
             this.Controls.Add(this.labelNotice);
             this.Controls.Add(this.txt_RePassword);
             this.Controls.Add(this.label5);
@@ -258,6 +258,7 @@
             this.Controls.Add(this.label2);
             this.Controls.Add(this.btn_SignUp);
             this.Name = "FormSignUp";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "FormSignUp (23110019_HuynhGiaHan)";
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox_Logo)).EndInit();
             this.ResumeLayout(false);

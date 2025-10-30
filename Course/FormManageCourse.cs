@@ -20,7 +20,8 @@ namespace Day02
         {
             InitializeComponent();
             dataGridView_Courses.SelectionChanged += dataGridView_Courses_SelectionChanged;
-            listBoxCourseMatches.SelectedIndexChanged += listBoxCourseMatches_SelectedIndexChanged; // Add this line
+            dataGridView_Courses.DoubleClick += dataGridView_Courses_DoubleClick; 
+            listBoxCourseMatches.SelectedIndexChanged += listBoxCourseMatches_SelectedIndexChanged; 
         }
 
         private void FormManageCourse_Load(object sender, EventArgs e)
@@ -46,7 +47,7 @@ namespace Day02
 
 
             txt_CourseID.TextChanged += txt_CourseID_TextChanged;
-            txt_Label.TextChanged += txt_Label_TextChanged;
+            txtSelectCourse.TextChanged += txt_Label_TextChanged;
             txt_Period.TextChanged += txt_Period_TextChanged;
         }
 
@@ -200,7 +201,7 @@ namespace Day02
                     if (reader.Read())
                     {
                         txt_CourseID.Text = reader["Id"].ToString();
-                        txt_Label.Text = reader["label"] != DBNull.Value ? reader["label"].ToString() : "";
+                        txtSelectCourse.Text = reader["label"] != DBNull.Value ? reader["label"].ToString() : "";
                         txt_Period.Text = reader["period"] != DBNull.Value ? reader["period"].ToString().Trim() : "";
                         richTextBox_Description.Text = reader["description"] != DBNull.Value ? reader["description"].ToString() : "";
                         comboBox_Semester.SelectedItem = reader["semester"] != DBNull.Value ? reader["semester"].ToString() : "Semester 1";
@@ -227,7 +228,7 @@ namespace Day02
             try
             {
                 string courseId = txt_CourseID.Text.Trim();
-                string label = txt_Label.Text.Trim();
+                string label = txtSelectCourse.Text.Trim();
                 string period = txt_Period.Text.Trim();
                 string description = richTextBox_Description.Text.Trim();
                 string semester = comboBox_Semester.SelectedItem?.ToString() ?? "Semester 1";
@@ -272,7 +273,7 @@ namespace Day02
             try
             {
                 string courseId = txt_CourseID.Text.Trim();
-                string label = txt_Label.Text.Trim();
+                string label = txtSelectCourse.Text.Trim();
                 string period = txt_Period.Text.Trim();
                 string description = richTextBox_Description.Text.Trim();
                 string semester = comboBox_Semester.SelectedItem?.ToString() ?? "Semester 1";
@@ -428,8 +429,8 @@ namespace Day02
             }
             if (string.IsNullOrEmpty(label))
             {
-                txt_Label.BackColor = Color.LightPink;
-                toolTip1.Show("Label is required!", txt_Label, 2000);
+                txtSelectCourse.BackColor = Color.LightPink;
+                toolTip1.Show("Label is required!", txtSelectCourse, 2000);
                 return false;
             }
             if (string.IsNullOrEmpty(period))
@@ -453,7 +454,7 @@ namespace Day02
         private void ClearForm()
         {
             txt_CourseID.Clear();
-            txt_Label.Clear();
+            txtSelectCourse.Clear();
             txt_Period.Clear();
             richTextBox_Description.Clear();
             comboBox_Semester.SelectedIndex = 0;
@@ -464,7 +465,7 @@ namespace Day02
             btn_Remove.Enabled = false;
 
             txt_CourseID.BackColor = Color.White;
-            txt_Label.BackColor = Color.White;
+            txtSelectCourse.BackColor = Color.White;
             txt_Period.BackColor = Color.White;
         }
 
@@ -537,15 +538,15 @@ namespace Day02
 
         private void txt_Label_TextChanged(object sender, EventArgs e)
         {
-            if (!Regex.IsMatch(txt_Label.Text, @"^[a-zA-Z\s]+$") && !string.IsNullOrEmpty(txt_Label.Text))
+            if (!Regex.IsMatch(txtSelectCourse.Text, @"^[a-zA-Z\s]+$") && !string.IsNullOrEmpty(txtSelectCourse.Text))
             {
-                txt_Label.BackColor = Color.LightPink;
-                toolTip1.Show("Label cannot contain numbers or special characters!", txt_Label, 2000);
+                txtSelectCourse.BackColor = Color.LightPink;
+                toolTip1.Show("Label cannot contain numbers or special characters!", txtSelectCourse, 2000);
             }
             else
             {
-                txt_Label.BackColor = Color.White;
-                toolTip1.Hide(txt_Label);
+                txtSelectCourse.BackColor = Color.White;
+                toolTip1.Hide(txtSelectCourse);
             }
         }
 
@@ -578,7 +579,7 @@ namespace Day02
             try
             {
                 txt_CourseID.Text = selectedRow.Cells[0].Value?.ToString() ?? "";
-                txt_Label.Text = selectedRow.Cells[1].Value?.ToString() ?? "";
+                txtSelectCourse.Text = selectedRow.Cells[1].Value?.ToString() ?? "";
                 txt_Period.Text = selectedRow.Cells[2].Value?.ToString().Trim() ?? "";
                 richTextBox_Description.Text = selectedRow.Cells[3].Value?.ToString() ?? "";
                 comboBox_Semester.SelectedItem = selectedRow.Cells[4].Value?.ToString() ?? "Semester 1";
@@ -649,18 +650,35 @@ namespace Day02
 
         private void dataGridView_Courses_DoubleClick(object sender, EventArgs e)
         {
-            if (dataGridView_Courses.SelectedRows.Count == 0) return;
 
-            DataGridViewRow selectedRow = dataGridView_Courses.SelectedRows[0];
-            if (selectedRow.IsNewRow) return;
+            if (dataGridView_Courses.SelectedRows.Count == 1)
+            {
+                DataGridViewRow selectedRow = dataGridView_Courses.SelectedRows[0];
+                if (selectedRow.IsNewRow) return; // Bỏ qua hàng mới (nếu có)
 
-            string courseId = selectedRow.Cells[0].Value?.ToString();
-            if (string.IsNullOrEmpty(courseId)) return;
+                string courseId = selectedRow.Cells[0].Value?.ToString();
+                string courseName = selectedRow.Cells[1].Value?.ToString();
+                string semester = selectedRow.Cells[4].Value?.ToString();
 
-            CourseStudentListForm studentListForm = new CourseStudentListForm();//courseID
-            studentListForm.ShowDialog();
+                // Debug: Hiển thị thông tin hàng được chọn
+                string debugInfo = $"Selected Row Data - Index: {selectedRow.Index}, Course ID: {courseId}, Course Name: {courseName}, Semester: {semester}";
+                MessageBox.Show(debugInfo, "Debug Info", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                if (!string.IsNullOrEmpty(courseId) && !string.IsNullOrEmpty(courseName) && !string.IsNullOrEmpty(semester))
+                {
+                    CourseStudentListForm courseStudentListForm = new CourseStudentListForm(courseId, courseName, semester);
+                    courseStudentListForm.ShowDialog();
+                }
+                else
+                {
+                    MessageBox.Show("Could not retrieve Course ID, Course Name, or Semester.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+            else
+            {
+                MessageBox.Show("Please select a course to view student list.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
-
 
 
     }

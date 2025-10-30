@@ -312,7 +312,7 @@
             this.btnAddCourse.BackColor = System.Drawing.Color.MediumSeaGreen;
             this.btnAddCourse.Font = new System.Drawing.Font("Berlin Sans FB", 10.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnAddCourse.ForeColor = System.Drawing.Color.White;
-            this.btnAddCourse.Location = new System.Drawing.Point(886, 970);
+            this.btnAddCourse.Location = new System.Drawing.Point(869, 970);
             this.btnAddCourse.Name = "btnAddCourse";
             this.btnAddCourse.Size = new System.Drawing.Size(191, 70);
             this.btnAddCourse.TabIndex = 93;

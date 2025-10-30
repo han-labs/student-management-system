@@ -10,6 +10,7 @@ using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 
 namespace Day02
 {
@@ -21,6 +22,7 @@ namespace Day02
             InitializeComponent();
             toolTip1.SetToolTip(txt_Username, "Enter your username (letters and numbers only)");
             toolTip1.SetToolTip(txt_Password, "Enter your password");
+            GlobalUser.Clear();
         }
 
         private void btn_Cancel_Click(object sender, EventArgs e)
@@ -56,15 +58,13 @@ namespace Day02
             }
 
             // Hiển thị ProgressBar và vô hiệu hóa nút Login
-
             btn_Login.Enabled = false;
 
             using (var progressForm = new ProgressForm())
             {
                 progressForm.Show();
-                progressForm.Refresh(); // Ensure the form is fully displayed
+                progressForm.Refresh();
 
-                // Simulate the login process and update the progress bar
                 await Task.Run(() =>
                 {
                     for (int i = 0; i <= 100; i += 10)
@@ -73,29 +73,82 @@ namespace Day02
                         {
                             progressForm.ProgressBar.Value = i;
                         });
-                        Thread.Sleep(100); // Simulate processing time (100ms per step)
+                        Thread.Sleep(100);
                     }
                 });
 
-                // Close the progress form after the progress is complete
                 progressForm.Close();
             }
 
             string hashedPassword = HashPassword(password);
-            if (ValidateLogin(username, hashedPassword, role))
+            int userId;
+            string firstName, lastName;
+            Image profilePicture;
+
+            if (UserSession.VerifyCredentials(username, hashedPassword, role, out userId, out firstName, out lastName, out profilePicture))
             {
+                // Lưu thông tin người dùng vào GlobalUser
+                GlobalUser.UserID = userId;
+                GlobalUser.Username = username;
+                GlobalUser.FirstName = firstName;
+                GlobalUser.LastName = lastName;
+                GlobalUser.ProfilePicture = profilePicture;
+
                 MessageBox.Show($"Successfully logged in as {role}!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 this.Hide();
-                MainForm mainForm = new MainForm();
-                mainForm.FormClosed += (s, args) => this.Close();
-                mainForm.ShowDialog();
+                if (role == "Student")
+                {
+                    MainForm mainForm = new MainForm();
+                    mainForm.FormClosed += (s, args) => this.Close();
+                    mainForm.ShowDialog();
+                }
+                else // Human Resource
+                {
+                    ContactMainForm contactMainForm = new ContactMainForm();
+                    contactMainForm.FormClosed += (s, args) => this.Close();
+                    contactMainForm.ShowDialog();
+                }
             }
             else
             {
-                MessageBox.Show("Username, password, or role is incorrect!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                if (role == "Student")
+                {
+                    // Kiểm tra trạng thái tài khoản Student
+                    using (SqlConnection connection = new SqlConnection(connectionString))
+                    {
+                        connection.Open();
+                        string query = "SELECT Status FROM TableUsers WHERE Username = @Username AND Password = @Password AND Role = @Role";
+                        using (SqlCommand command = new SqlCommand(query, connection))
+                        {
+                            command.Parameters.AddWithValue("@Username", username);
+                            command.Parameters.AddWithValue("@Password", hashedPassword);
+                            command.Parameters.AddWithValue("@Role", role);
+                            object result = command.ExecuteScalar();
+                            if (result != null && result != DBNull.Value)
+                            {
+                                string status = result.ToString();
+                                if (status == "Pending")
+                                {
+                                    MessageBox.Show("Your account is pending admin approval.", "Pending", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                                }
+                                else if (status == "Rejected")
+                                {
+                                    MessageBox.Show("Your account has been rejected by admin.", "Rejected", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                                }
+                            }
+                            else
+                            {
+                                MessageBox.Show("Username, password, or role is incorrect!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                            }
+                        }
+                    }
+                }
+                else
+                {
+                    MessageBox.Show("Username or password is incorrect for Human Resource!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
             }
 
-            // Ẩn ProgressBar và kích hoạt lại nút Login
             btn_Login.Enabled = true;
 
         }
@@ -113,34 +166,56 @@ namespace Day02
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
                     connection.Open();
-                    string query = "SELECT Status FROM TableUsers WHERE Username = @Username AND Password = @Password AND Role = @Role";
+                    string query;
+                    if (role == "Student")
+                    {
+                        query = "SELECT Status FROM TableUsers WHERE Username = @Username AND Password = @Password AND Role = @Role";
+                    }
+                    else // Human Resource
+                    {
+                        query = "SELECT 1 FROM TableUsers_HR WHERE username = @Username AND password = @Password";
+                    }
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
                         command.Parameters.AddWithValue("@Username", username);
                         command.Parameters.AddWithValue("@Password", hashedPassword);
-                        command.Parameters.AddWithValue("@Role", role);
+                        if (role == "Student")
+                        {
+                            command.Parameters.AddWithValue("@Role", role);
+                        }
 
                         object result = command.ExecuteScalar();
-                        if (result != null && result != DBNull.Value)
+                        if (role == "Student")
                         {
-                            string status = result.ToString();
-                            if (status == "Approved")
+                            if (result != null && result != DBNull.Value)
                             {
-                                isValid = true;
+                                string status = result.ToString();
+                                if (status == "Approved")
+                                {
+                                    isValid = true;
+                                }
+                                else if (status == "Pending")
+                                {
+                                    MessageBox.Show("Your account is pending admin approval.", "Pending", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                                }
+                                else if (status == "Rejected")
+                                {
+                                    MessageBox.Show("Your account has been rejected by admin.", "Rejected", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                                }
                             }
-                            else if (status == "Pending")
+                            else
                             {
-                                MessageBox.Show("Your account is pending admin approval.", "Pending", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                            }
-                            else if (status == "Rejected")
-                            {
-                                MessageBox.Show("Your account has been rejected by admin.", "Rejected", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                                MessageBox.Show("Username, password, or role is incorrect!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                             }
                         }
-                        else
+                        else // Human Resource
                         {
-                            MessageBox.Show("Username, password, or role is incorrect!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                            isValid = result != null;
+                            if (!isValid)
+                            {
+                                MessageBox.Show("Username or password is incorrect for Human Resource!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                            }
                         }
                     }
                 }
@@ -172,10 +247,24 @@ namespace Day02
 
         private void linkLabel_newUser_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            FormSignUp signUpForm = new FormSignUp();
-            this.Hide();
-            signUpForm.ShowDialog();
-            this.Show();
+            if (radioBtn_Student.Checked)
+            {
+                FormSignUp signUpForm = new FormSignUp();
+                this.Hide();
+                signUpForm.ShowDialog();
+                this.Show();
+            }
+            else if (radioBtn_HumanResource.Checked)
+            {
+                RegisterHRForm registerHRForm = new RegisterHRForm();
+                this.Hide();
+                registerHRForm.ShowDialog();
+                this.Show();
+            }
+            else
+            {
+                MessageBox.Show("Please select a role before registering!", "Notification", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
 
         private void linkLabel_forgetPassword_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)

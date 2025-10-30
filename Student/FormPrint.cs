@@ -10,11 +10,10 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using iTextSharp.text;
 using iTextSharp.text.pdf;
-using Microsoft.Office.Interop.Word; 
-using OfficeOpenXml; 
+using Microsoft.Office.Interop.Word;
+using OfficeOpenXml;
 using System.Drawing.Printing;
 using System.Data.SqlClient;
-
 
 
 
@@ -320,45 +319,79 @@ namespace Day02
                 PdfWriter.GetInstance(doc, fs);
                 doc.Open();
 
+                // Fonts
+                BaseFont baseFont = BaseFont.CreateFont(BaseFont.HELVETICA, BaseFont.CP1252, BaseFont.NOT_EMBEDDED);
+                iTextSharp.text.Font titleFont = new iTextSharp.text.Font(baseFont, 16);
+                iTextSharp.text.Font normalFont = new iTextSharp.text.Font(baseFont, 12);
+                iTextSharp.text.Font boldFont = new iTextSharp.text.Font(baseFont, 12, iTextSharp.text.Font.BOLD);
+
+                // Add Logo
+                string logoPath = @"C:\Users\huynh\Pictures\My Pictures\fie_logo.png";
+                if (File.Exists(logoPath))
+                {
+                    iTextSharp.text.Image logo = iTextSharp.text.Image.GetInstance(logoPath);
+                    logo.ScaleToFit(100f, 100f);
+                    logo.Alignment = Element.ALIGN_LEFT;
+                    doc.Add(logo);
+                }
+
+                // Add Faculty Info
+                iTextSharp.text.Paragraph facultyInfoTitle = new iTextSharp.text.Paragraph("HCMC UNIVERSITY OF TECHNOLOGY AND EDUCATION\nFACULTY OF INTERNATIONAL EDUCATION\n", titleFont);
+                facultyInfoTitle.Alignment = Element.ALIGN_CENTER;
+                doc.Add(facultyInfoTitle);
+                doc.Add(new iTextSharp.text.Paragraph("\n"));
+
+                iTextSharp.text.Paragraph facultyInfoAddress = new iTextSharp.text.Paragraph("Address: 1 Vo Van Ngan, Thu Duc City\n", normalFont);
+                facultyInfoAddress.Alignment = Element.ALIGN_LEFT;
+                doc.Add(facultyInfoAddress);
+
+                doc.Add(new iTextSharp.text.Paragraph("\n"));
+
+                // Add Title
+                iTextSharp.text.Paragraph title = new iTextSharp.text.Paragraph("Student Information List", titleFont);
+                title.Alignment = Element.ALIGN_CENTER;
+                doc.Add(title);
+
+                // Add Date
+                doc.Add(new iTextSharp.text.Paragraph($"Date: {DateTime.Now.ToString("dd/MM/yyyy")}", boldFont));
+
+                doc.Add(new iTextSharp.text.Paragraph("\n"));
+
+                // Add Table
                 PdfPTable table = new PdfPTable(dataGridView_Students.Columns.Count);
                 table.WidthPercentage = 100;
 
+                // Table Headers
                 for (int i = 0; i < dataGridView_Students.Columns.Count; i++)
                 {
-                    PdfPCell cell = new PdfPCell(new Phrase(dataGridView_Students.Columns[i].HeaderText));
+                    PdfPCell cell = new PdfPCell(new Phrase(dataGridView_Students.Columns[i].HeaderText, boldFont));
                     cell.BackgroundColor = BaseColor.LIGHT_GRAY;
+                    cell.HorizontalAlignment = Element.ALIGN_CENTER;
                     table.AddCell(cell);
                 }
 
+                // Table Data
                 foreach (DataGridViewRow row in dataGridView_Students.Rows)
                 {
                     if (!row.IsNewRow)
                     {
                         for (int i = 0; i < dataGridView_Students.Columns.Count; i++)
                         {
-                            if (i == dataGridView_Students.Columns.Count - 1)
+                            if (i == dataGridView_Students.Columns.Count - 1 && row.Cells[i].Value != null && row.Cells[i].Value != DBNull.Value)
                             {
-                                object imageData = row.Cells[i].Value;
-                                if (imageData != null && imageData != DBNull.Value)
-                                {
-                                    byte[] imageBytes = (byte[])imageData;
-                                    iTextSharp.text.Image image = iTextSharp.text.Image.GetInstance(imageBytes);
-                                    image.ScaleToFit(50f, 50f);
-                                    PdfPCell cell = new PdfPCell(image) { FixedHeight = 50f };
-                                    table.AddCell(cell);
-                                }
-                                else
-                                {
-                                    table.AddCell("");
-                                }
+                                byte[] imageBytes = (byte[])row.Cells[i].Value;
+                                iTextSharp.text.Image image = iTextSharp.text.Image.GetInstance(imageBytes);
+                                image.ScaleToFit(50f, 50f);
+                                PdfPCell cell = new PdfPCell(image) { FixedHeight = 50f };
+                                table.AddCell(cell);
                             }
                             else if (i == 3 && row.Cells[i].Value != null) // Cột birthDate
                             {
-                                table.AddCell(DateHelper.FormatDate((DateTime)row.Cells[i].Value));
+                                table.AddCell(new PdfPCell(new Phrase(DateHelper.FormatDate((DateTime)row.Cells[i].Value), normalFont)));
                             }
                             else
                             {
-                                table.AddCell(row.Cells[i].Value?.ToString() ?? "");
+                                table.AddCell(new PdfPCell(new Phrase(row.Cells[i].Value?.ToString() ?? "", normalFont)));
                             }
                         }
                     }
@@ -427,52 +460,21 @@ namespace Day02
                 return;
             }
 
-            PrintDocument printDoc = new PrintDocument();
-            printDoc.PrintPage += new PrintPageEventHandler(PrintPage);
-
-            PrintDialog printDialog = new PrintDialog
+            SaveFileDialog saveFileDialog = new SaveFileDialog
             {
-                Document = printDoc
+                Filter = "PDF files (*.pdf)|*.pdf",
+                Title = "Save Student Information as PDF",
+                FileName = $"StudentInformation_{DateTime.Now.ToString("ddMMyyyy_HHmmss")}.pdf"
             };
 
-            if (printDialog.ShowDialog() == DialogResult.OK)
+            if (saveFileDialog.ShowDialog() == DialogResult.OK)
             {
-                printDoc.Print();
+                SaveToPDFFile(saveFileDialog.FileName);
             }
         }
 
-        private void PrintPage(object sender, PrintPageEventArgs e)
-        {
-            Graphics g = e.Graphics;
-            int x = 50, y = 50;
-            int cellHeight = 20;
-            int cellWidth = 100;
-
-            for (int i = 0; i < dataGridView_Students.Columns.Count - 1; i++)
-            {
-                g.DrawRectangle(Pens.Black, x + i * cellWidth, y, cellWidth, cellHeight);
-                g.DrawString(dataGridView_Students.Columns[i].HeaderText, new System.Drawing.Font("Arial", 10, FontStyle.Bold), Brushes.Black, x + i * cellWidth + 2, y + 2);
-            }
-
-            y += cellHeight;
-            foreach (DataGridViewRow row in dataGridView_Students.Rows)
-            {
-                if (!row.IsNewRow)
-                {
-                    for (int i = 0; i < dataGridView_Students.Columns.Count - 1; i++)
-                    {
-                        string cellValue = row.Cells[i].Value?.ToString() ?? "";
-                        if (i == 3 && row.Cells[i].Value != null) // Cột birthDate
-                        {
-                            cellValue = DateHelper.FormatDate((DateTime)row.Cells[i].Value);
-                        }
-                        g.DrawRectangle(Pens.Black, x + i * cellWidth, y, cellWidth, cellHeight);
-                        g.DrawString(cellValue, new System.Drawing.Font("Arial", 10), Brushes.Black, x + i * cellWidth + 2, y + 2);
-                    }
-                    y += cellHeight;
-                }
-            }
-        }
+       
+        
 
         private void btn_Back_Click(object sender, EventArgs e)
         {
